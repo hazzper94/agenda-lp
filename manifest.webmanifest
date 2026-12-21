@@ -1,0 +1,16 @@
+{
+  "name": "Agenda · Laura Perdomo Studio",
+  "short_name": "Agenda",
+  "description": "Agenda de sesiones y citas de Laura Perdomo Studio.",
+  "lang": "es",
+  "start_url": "./?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EFE7D8",
+  "theme_color": "#EFE7D8",
+  "icons": [
+    { "src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "iconos/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

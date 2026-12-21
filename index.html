@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Agenda · Laura Perdomo Studio</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Agenda">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#EFE7D8">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="iconos/favicon-64.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --suelo: #EFE7D8; --superficie: #FDFAF4; --linea: #E5DACA;
+      --tinta: #2B241B; --tinta-2: #5C5244; --acento: #756253; --acento-hover: #5E4E41;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --suelo: #1C1711; --superficie: #29231B; --linea: #42392D; --tinta: #F3EBDD; --tinta-2: #C9BDA9; --acento: #DCCBAA; --acento-hover: #EADCC0; color-scheme: dark; }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100dvh; }
+    body {
+      display: grid; place-items: center;
+      padding: calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
+      background: var(--suelo); color: var(--tinta);
+      font: 400 1rem/1.5 "Schibsted Grotesk", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+    }
+    main { width: 100%; max-width: 380px; display: grid; justify-items: center; gap: 24px; text-align: center; }
+    .logo { width: 72px; height: 72px; border-radius: 16px; }
+    h1 { margin: 0; font: 600 2rem/1.1 "Cormorant Garamond", Georgia, serif; }
+    .sub { margin: 4px 0 0; font-size: .75rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--tinta-2); }
+    .estado { margin: 0; color: var(--tinta-2); font-size: .9375rem; min-height: 1.5em; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; width: 100%;
+      min-height: 52px; padding: 0 24px; border-radius: 12px;
+      background: var(--acento); color: var(--superficie); text-decoration: none; font-weight: 600;
+      transition: background-color 180ms cubic-bezier(.16, 1, .3, 1), transform 180ms cubic-bezier(.16, 1, .3, 1);
+    }
+    .btn:hover { background: var(--acento-hover); }
+    .btn:active { transform: scale(.98); }
+    .btn:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+    .pasos {
+      width: 100%; margin: 0; padding: 16px 20px; list-style: none; text-align: left;
+      background: var(--superficie); border-radius: 14px; box-shadow: inset 0 0 0 1px var(--linea);
+      display: grid; gap: 12px; counter-reset: paso;
+    }
+    .pasos li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; font-size: .9375rem; }
+    .pasos li::before {
+      counter-increment: paso; content: counter(paso);
+      display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+      background: var(--suelo); color: var(--acento); font-weight: 600; font-size: .875rem;
+    }
+    .pasos svg { width: 18px; height: 18px; vertical-align: -3px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    .pasos-titulo { margin: 0 0 -12px; font-weight: 600; align-self: start; justify-self: start; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="logo" src="iconos/icono-512.png" alt="" width="72" height="72">
+    <div>
+      <h1>Agenda</h1>
+      <p class="sub">Laura Perdomo Studio</p>
+    </div>
+
+    <p class="estado" id="estado" role="status" aria-live="polite">Abriendo tu agenda…</p>
+    <a class="btn" id="abrir" href="#">Abrir agenda</a>
+
+    <p class="pasos-titulo" id="instalarTitulo" hidden>Instálala en tu iPhone</p>
+    <ol class="pasos" id="instalar" hidden>
+      <li><span>Abre esta página en <strong>Safari</strong>.</span></li>
+      <li><span>Toca <strong>Compartir</strong>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/></svg>
+        (en el iPhone, el botón abajo en el centro).</span></li>
+      <li><span>Elige <strong>Agregar a pantalla de inicio</strong> y toca <strong>Agregar</strong>.</span></li>
+      <li><span>Abre <strong>Agenda</strong> desde el ícono LP. La primera vez te pedirá entrar con tu cuenta de Google.</span></li>
+    </ol>
+  </main>
+
+  <script>
+    // Dirección de la web app de Apps Script (acceso: solo la dueña; sin sesión de Google no muestra nada).
+    var AGENDA_URL = "https://script.google.com/macros/s/AKfycbwPPKHHg_Emx9S26ndvURtF8NwSvSi1Z2xUU0jDG6HTSGNsDHPJkuakeovpfAzrR0E8/exec";
+
+    var abrir = document.getElementById("abrir");
+    abrir.href = AGENDA_URL;
+
+    var instalada = window.navigator.standalone === true ||
+      (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+
+    if (instalada) {
+      // Abierta desde el ícono: entra directo a la agenda
+      location.replace(AGENDA_URL);
+      setTimeout(function () {
+        document.getElementById("estado").textContent = "Si no se abrió sola, toca el botón.";
+      }, 2500);
+    } else {
+      // Abierta en el navegador: explica cómo instalarla, sin saltar de página
+      document.getElementById("estado").textContent = "Puedes usarla desde aquí o instalarla con su ícono.";
+      document.getElementById("instalar").hidden = false;
+      document.getElementById("instalarTitulo").hidden = false;
+    }
+  </script>
+</body>
+</html>
